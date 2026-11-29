@@ -15,56 +15,59 @@ Dubbing (TTS) is the third step in video translation. It converts translated sub
 > All channels that support the `clone` role also support custom reference audio. This allows you to clone a voice from a 3–10 second audio clip you provide. See [Create and Use Reference Audio](#create-and-use-reference-audio) below for details.
 ---
 
-## Ready to Use (Free)
+## Out of the Box (Free)
 
-No complex configuration required—ideal for beginners.
+No complex configuration required—perfect for beginners.
 
-| Channel | Description | Rating |
+| Channel | Description | Recommendation |
 |------|------|--------|
-| [Edge-TTS(Free)](/edgetts) | Microsoft's free service, natural voices, supports all languages | ⭐⭐⭐ **Default Recommended** |
-| gTTS(Free) | Google TTS, basic quality, requires a proxy in mainland China | ⭐⭐ |
-
-> ⚠️ Heavy usage of Edge-TTS in a short period may trigger rate limiting. We recommend setting concurrency to 1 and pause duration to 5–10 seconds in Advanced Options.
+| [Edge-TTS (Free)](/edgetts) | Microsoft's free interface, natural-sounding voices, supports all languages | ⭐⭐⭐ **Default recommendation** |
+| gTTS (Free) | Google TTS, basic quality, requires a VPN in mainland China | ⭐⭐ |
 
 ---
 
-## Built-in (Free)
+## Locally Built-in (Free)
 
-Models will be downloaded automatically upon first use.
+Models are downloaded automatically on first use.
 
-| Channel | Description | GPU Acceleration | Supports Cloning (`clone` role) | Rating |
+>
+
+| Channel | Description | GPU Acceleration | Supports cloning (`clone` role) | Recommendation |
 |------|------|---------|--------|--------|
-| [Qwen3-TTS(Built-in)](/qwen-tts) | Supports Chinese, English, Japanese, Korean, German, French, Russian, Portuguese, Spanish, and Italian | ✅ | ✅ | ⭐⭐⭐ Recommended |
-| [F5-TTS(Built-in)](/f5tts) | Chinese, English, Japanese, French, German, Russian, Italian, Spanish, Hindi, Arabic | ✅ | ✅ | ⭐⭐⭐ |
-| [Audio.cpp](/audiocpp) | tens TTS models | ✅| ✅ | ⭐⭐⭐ |
-| [OmniVoice-TTS](/ominivoice) | Supports 600+ languages (Built-in from v4.05) | ✅ | ✅ | ⭐⭐⭐ Recommended |
-| Confucius-TTS(Built-in)*from v4.06* | Chinese, English, Japanese, Korean, German, French, Spanish, Indonesian, Italian, Thai, Portuguese, Russian, Malay, Vietnamese | ✅ | ✅ | ⭐⭐⭐ |
-| MOSS-TTS-Nano(Built-in) | Chinese, English, German, Spanish, French, Japanese, Italian, Hungarian, Korean, Russian, Persian, Arabic, Polish, Portuguese, Czech, Swedish, Greek, Turkish | ❌ | ✅ | ⭐⭐ |
-| ZipVoice(Built-in) | Chinese and English | ✅ | ✅ | ⭐⭐⭐ Recommended |
-| [Piper(Built-in)](/vitspiper) | Lightweight, supports 20 languages | ❌ | ❌ | ⭐⭐ |
-| ChatterBox(Built-in) | Arabic, German, Greek, English, Spanish, Finnish, French, Hebrew, Hindi, Italian, Japanese, Korean, Malay, Dutch, Norwegian, Polish, Portuguese, Russian, Swedish, Swahili, Turkish, Chinese | ✅ | ✅ | ⭐⭐⭐ Recommended |
-| Supertonic3(Built-in) | English, Korean, Japanese, Arabic, Czech, German, Greek, Spanish, French, Hindi, Hungarian, Indonesian, Italian, Dutch, Polish, Portuguese, Romanian, Russian, Swedish, Turkish, Ukrainian, Vietnamese | ❌ | ❌ | ⭐⭐ |
-| [VITS(Built-in)](/vitspiper) | Chinese and English dubbing | ❌ | ❌ | ⭐⭐ |
-| Higgs-audio-v3(Built-in) | All built-in languages; CPU-only requires 20GB RAM, GPU acceleration requires >10GB VRAM | ✅ | ✅ | ⭐⭐ |
+| [Audio.cpp](/audiocpp) | Choose from 10+ TTS models; the audiocpp binary is downloaded automatically on first use | ✅ | Supports NVIDIA/Metal/Vulkan acceleration | ⭐⭐⭐ |
+| [Qwen3-TTS (Built-in)](/qwen-tts) | Supports Chinese, English, Japanese, Korean, German, French, Russian, Portuguese, Spanish, and Italian; relatively slow | Supports NVIDIA/MPS acceleration | ✅ | ⭐⭐⭐ Recommended |
+| [F5-TTS (Built-in)](/f5tts) | Chinese, English, Japanese, French, German, Russian, Italian, Spanish, Hindi, Arabic | Supports NVIDIA/MPS acceleration | ✅ | ⭐⭐⭐ |
+| [OmniVoice-TTS](/ominivoice) | Supports all built-in languages (built in since v4.05) | Supports NVIDIA/MPS acceleration | ✅ | ⭐⭐⭐ Recommended |
+| Confucius-TTS (Built-in) *since v4.06* | Chinese, English, Japanese, Korean, German, French, Spanish, Indonesian, Italian, Thai, Portuguese, Russian, Malay, Vietnamese | Supports NVIDIA/MPS acceleration | ✅ | ⭐⭐⭐ |
+| MOSS-TTS-Nano (Built-in) | Chinese, English, German, Spanish, French, Japanese, Italian, Hungarian, Korean, Russian, Persian, Arabic, Polish, Portuguese, Czech, Swedish, Greek, Turkish | Supports NVIDIA/MPS acceleration | ✅ | ⭐⭐ |
+| ZipVoice (Built-in) | Chinese and English only | Runs on CPU only | ✅ | ⭐⭐⭐ Recommended |
+| [Piper (Built-in)](/vitspiper) | Lightweight, supports 20 languages | Runs on CPU only | ❌ | ⭐⭐ |
+| ChatterBox (Built-in) | Arabic, German, Greek, English, Spanish, Finnish, French, Hebrew, Hindi, Italian, Japanese, Korean, Malay, Dutch, Norwegian, Polish, Portuguese, Russian, Swedish, Swahili, Turkish, Chinese | Supports NVIDIA/MPS acceleration | ✅ | ⭐⭐⭐ Recommended |
+| Supertonic3 (Built-in) | English, Korean, Japanese, Arabic, Czech, German, Greek, Spanish, French, Hindi, Hungarian, Indonesian, Italian, Dutch, Polish, Portuguese, Romanian, Russian, Swedish, Turkish, Ukrainian, Vietnamese | Runs on CPU only | ❌ | ⭐⭐ |
+| [VITS (Built-in)](/vitspiper) | Supports Chinese and English dubbing only | Supports NVIDIA/MPS acceleration | ❌ | ⭐⭐ |
+| Higgs-audio-v3 (Built-in) | All built-in languages; requires 20 GB of RAM on CPU only, or more than 10 GB of VRAM with GPU acceleration | Supports NVIDIA/MPS acceleration | ✅ | ⭐⭐ |
 
+> TTS models supported by audio.cpp: omnivoice, qwen3_tts, ming3_tts, confucius4_tts, cosyvoice3, moss_tts_nano, voxcpm2, fish_audio, index_tts2, higgs_audio_tts, dots_tts, firered_audio, breeze_tts, irodori_tts, chatterbox, audio8_tts, moss_tts_local
+>
+> On first use, ChatterBox requires downloading 2 additional files (besides the model) from github.com into the `models` folder. If the download fails, manually download them from [https://github.com/explosion/spacy-pkuseg/releases/download/v0.0.26/spacy_ontonotes.zip](https://github.com/explosion/spacy-pkuseg/releases/download/v0.0.26/spacy_ontonotes.zip). After downloading, extract the archive to get 2 files, `features.msgpack` and `weights.npz`, and copy them into `software directory/models/pkuser_home`. If the folder does not exist, create it.
 
-**Due to network conditions and large model sizes, automatic downloads might occasionally fail. If a download fails, [click here to view model download links and manual setup instructions](/aboutmodels).**
+**Due to network conditions in mainland China and the large size of the models, automatic downloads may fail. If that happens, [please click here to view model download addresses and manual download instructions](/aboutmodels).**
 
 ---
 
-## Self-Hosted / Local Deployment (Advanced)
+## Locally Self-Deployed
 
-| Channel | Description | Supports Cloning (`clone` role) | Rating |
+| Channel | Description | Supports cloning (`clone` role) | Recommendation |
 |------|------|---------|--------|
-| [GPT-SoVITS](/gptsovits) | Supports Chinese, English, Japanese, Korean, Cantonese | ✅ | ⭐⭐⭐ Recommended |
-| [Audio.cpp](/audiocpp) | tens TTS models | ✅ | ⭐⭐⭐ Recommended |
-| [Index-TTS](/gradiowin) | Chinese, English | ✅ | ⭐⭐⭐ Recommended |
+| [GPT-SoVITS](/gptsovits) | Supports Chinese, English, Japanese, Korean, and Cantonese | ✅ | ⭐⭐⭐ Recommended |
+| [Index-TTS](/gradiowin) | Chinese and English | ✅ | ⭐⭐⭐ Recommended |
 | [VoxCPM-TTS](/gradiowin) | Arabic, Burmese, Chinese, Danish, Dutch, English, Finnish, French, German, Greek, Hebrew, Hindi, Indonesian, Italian, Japanese, Khmer, Korean, Lao, Malay, Norwegian, Polish, Portuguese, Russian, Spanish, Swahili, Swedish, Tagalog, Thai, Turkish, Vietnamese | ✅ | ⭐⭐⭐ |
 | [CosyVoice](/cosyvoice) | Chinese, English, Japanese, Korean, German, Spanish, French, Italian, Russian | ✅ | ⭐⭐ |
+| [FireRed3-TTS](/gradiowin) | Arabic · Cantonese · Chinese · Czech · Dutch · English · Finnish · French · German · Greek · Hindi · Indonesian · Italian · Japanese · Korean · Polish · Portuguese · Romanian · Russian · Spanish · Thai · Turkish · Ukrainian · Vietnamese | ✅ | ⭐⭐ |
 | [ChatTTS](/chattts) | Supports Chinese and English | — | ⭐⭐ |
 | [Fish-TTS](/fishtts) | Supports all built-in languages | — | ⭐ |
 | [Kokoro-TTS](/kokorotts) | Chinese, English, Korean, Italian, Portuguese, German, French, Hindi | — | ⭐ |
-| [Spark-TTS](/gradiowin) | Chinese, English | ✅ | ⭐⭐ |
+| [Spark-TTS](/gradiowin) | Chinese and English | ✅ | ⭐⭐ |
 | [clone-voice](/clone-voice) | No longer maintained | ✅ | ⭐ |
 
 

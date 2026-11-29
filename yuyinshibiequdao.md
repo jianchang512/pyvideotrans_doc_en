@@ -17,19 +17,21 @@ Works completely offline without an internet connection. Models are downloaded a
 
 | Channel | Description | GPU Acceleration | Recommendation |
 |------|------|---------|--------|
-| [faster-whisper(Built-in)](/faster) | Fast speed and high quality, supports all built-in languages | ✅ | ⭐⭐⭐ **Default Recommendation** |
-| [openai-whisper(Built-in)](/openaiwhisper) | High accuracy, slightly slower, supports all built-in languages | ✅ | ⭐⭐⭐ |
-| [Qwen-ASR(Built-in)](/qwenasrlocal) | Excellent for Chinese, supports most built-in languages | ✅ | ⭐⭐⭐  |
-| `Whisper.cpp(Win Built-in)` | Built into Windows for direct use; requires separate manual deployment on macOS and Linux | ✅ | ⭐⭐⭐|
-| [FunASR(Built-in)](/funasr) | Excellent for Chinese, with multiple models available | ✅ | ⭐⭐⭐  |
-| Firered Chinese(Built-in) | Only supports Chinese and 20 Chinese dialects | X | ⭐⭐ |
-| Dolphin(Built-in) | Supports 40+ Asian languages and 20 Chinese dialects | X | ⭐⭐ |
-| Omnilingual ASR(Built-in) | Supports all built-in languages and 1,600+ more | X | ⭐⭐ |
-| Nemotron-3.5-asr-0.6(Built-in) | English,japanese,ko,vietnamese,eg. 40 | ✅ | ⭐⭐ |
-| [Huggingface_ASR(Built-in)](/huggingface) | Multiple language models available to choose from | ✅ | ⭐⭐ |
-| Moss-Diarize(Built-in) | Supports 50+ languages; can separate speakers for audio under 90 minutes. Files over 90 minutes require a separate speaker model | ✅ | ⭐⭐ |
-| [Faster-Whisper-XXL.exe](/xxl) | A standalone Windows package of faster-whisper. **Requires manual download** and specifying the .exe path | ✅ | ⭐⭐ |
-| [Aduio.cpp](/audiocpp) | Use audio.cpp, support qwen-asr/fun-asr-nano/parakeet-tdt/nemotron-3.5/vibevoice-asr | ✅ | ⭐⭐ |
+| [faster-whisper(built-in)](/faster) | Fast and high quality, supports all built-in languages. | Supports NVIDIA GPU acceleration (on Windows, if hardware acceleration is selected but the machine does not support CUDA while supporting Vulkan, it will automatically route to the `Whisper.cpp` channel for execution, so as to make the most of hardware acceleration) | ⭐⭐⭐ **Default recommendation** |
+| [openai-whisper(built-in)](/openaiwhisper) | Compared with faster-whisper, higher accuracy but slightly slower speed, supports all built-in languages | Supports NVIDIA GPU acceleration | ⭐⭐⭐ |
+| [Aduio.cpp](/audiocpp) | Speech recognition based on Audio.cpp, with multiple optional models (qwenasr/funasr/parakeet/nemotron, etc.), automatically downloads precompiled binaries | Supports NVIDIA/Vulkan/MPS acceleration | ⭐⭐ |
+| [Qwen-ASR(built-in)](/qwenasrlocal) | Good Chinese performance, supports most of 10+ major languages, relatively slow speed | Supports NVIDIA/MPS acceleration | ⭐⭐⭐  |
+| [FunASR(built-in)](/funasr) | Mainly Chinese and English, good Chinese performance, multiple models available | Supports NVIDIA acceleration | ⭐⭐⭐  |
+| Nemotron-3.5-asr-0.6(built-in) | [Latin languages and 40 languages including Japanese, Korean, Vietnamese, etc.](https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b#supported-languages) | Supports NVIDIA/MPS acceleration | ⭐⭐ |
+| Firered Chinese(built-in) | Supports only Chinese and 20 Chinese dialects | CPU-only | ⭐⭐ |
+| Dolphin(built-in) | Dedicated model for Asian languages, supports 40+ East Asian, Southeast Asian, and South Asian languages | CPU-only | ⭐⭐ |
+| Omnilingual ASR(built-in) | Supports 1600+ languages, including various niche and rare languages | CPU-only | ⭐⭐ |
+| Huggingface_ASR(built-in) | Multiple language models and minority languages available, see below on this page for details | Supports NVIDIA/MPS acceleration | ⭐⭐ |
+| Moss-Diarize(built-in) | Supports 50+ languages, can separate speakers simultaneously within 90 minutes; beyond 90 minutes, a separate speaker model is required for separation | Supports NVIDIA/MPS acceleration | ⭐⭐ |
+| `Whisper.cpp(built-in)` | Automatically downloads precompiled binary packages on Windows/Linux; on macOS, whisper.cpp needs to be installed separately | Supports NVIDIA/Vulkan/Metal acceleration | ⭐⭐⭐|
+| VibeVoice-ASR(built-in) | By Microsoft, multilingual support, extremely VRAM-intensive (not recommended below 15G) | Supports NVIDIA/MPS acceleration | ⭐⭐⭐  |
+| [Faster-Whisper-XXL.exe](/xxl) | Windows wrapper version of faster-whisper, **requires additional download** and specifying the exe | Supports NVIDIA acceleration | ⭐⭐ |
+
 
 
 > Because models are quite large and network environments vary, automatic downloads might sometimes fail. If a download fails, [click here to view model download links and manual setup instructions](/aboutmodels).

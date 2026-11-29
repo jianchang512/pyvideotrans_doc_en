@@ -15,46 +15,51 @@ This article recommends the best configuration options for each of the four proc
 
 ### Non-Chinese Videos
 
-| Configuration Level | Channel | Model | Notes |
+| Configuration Level | Channel | Model | Description |
 |---------|------|------|------|
-| Free (Recommended) | faster-whisper (Built-in) | large-v3 | Balanced speed and quality |
-| Free (Alternative) | openai-whisper (Built-in) | large-v3 | Slightly higher accuracy |
-| Free (Alternative) | whipser.cpp (Win Built-in) | large-v3 | Faster, built into Windows |
-| Free (Alternative) | Nemotron-3.5-asr-0.6b (Built-in) | - | Faster, built-in |
-| Paid (Recommended) | OpenAI Speech Recognition API | — | Excellent results |
+| Free (Recommended) | faster-whisper (built-in) | large-v3 | Balances speed and quality; supports NVIDIA acceleration |
+| Free (Recommended) | openai-whisper (built-in) | large-v3 | Slightly higher accuracy but slightly slower; supports NVIDIA acceleration |
+| Free (Recommended) | Audio.cpp | moss_transcribe_diarize, parakeet_tdt, nemotron_asr, haas_asr, vibevoice_asr | Q8 quantized models; supports NVIDIA/Vulkan/Metal acceleration |
+| Free (Alternative) | Nemotron-3.5-asr-0.6b (built-in) | - | Relatively fast; primarily for Latin languages, also supports Japanese, Korean, and Vietnamese |
+| Paid (Recommended) | OpenAI Speech Recognition API | — | Excellent performance |
+
 
 
 ### Chinese Videos
 
-| Configuration Level | Channel | Model | Notes |
+| Configuration Level | Channel | Model | Description |
 |---------|------|------|------|
-| Free (Recommended) | Qwen-ASR (Built-in) | 1.7B | Good Chinese results |
-| Free (Alternative) | Alibaba FunASR (Built-in) | paraformer-zh | Good Chinese results |
-| Free (Alternative) | Firered Chinese (Built-in) | Xiaohongshu Chinese & Dialects | Good Chinese results |
-| Free (Alternative) | Huggingface_ASR (Built-in) | zai-org/GLM-ASR-Nano-2512 | Zhipu AI model, good Chinese results |
-| Paid (Recommended) | Doubao Speech Recognition LLM Turbo | — | Good Chinese results |
-| Paid (Recommended) | DeepSeek | v4.19+ | Good Chinese results |
-| Paid (Recommended) | Xiaomi mimo-v2.5-asr | — | Good Chinese results |
-| Paid (Alternative) | Ali Bailian ASR | — | Chinese-optimized |
+| Free (Recommended) | Audio.cpp | fun_asr_nano, qwen3_asr, sense_asr, moss_transcribe_diarize | Q8 quantized models; supports NVIDIA/Vulkan/Metal acceleration |
+| Free (Recommended) | Qwen-ASR (built-in) | 1.7B | Good Chinese performance but slightly slow; supports NVIDIA/MPS acceleration |
+| Free (Alternative) | Alibaba FunASR (built-in) | paraformer-zh/sensevoice-small | Good Chinese performance; supports NVIDIA acceleration |
+| Free (Alternative) | Firered Chinese (built-in) | Xiaohongshu Chinese and Chinese dialects | Runs on CPU only |
+| Paid (Recommended) | Doubao Speech Recognition LLM Turbo | — | Good Chinese performance; online API |
+| Paid (Recommended) | DeepSeek Speech Recognition API | — | Good Chinese performance; online API |
+| Paid (Recommended) | Xiaomi mimo-v2.5-asr | — | Good Chinese performance; online API |
+| Paid (Alternative) | Alibaba Bailian ASR | — | Relatively good Chinese performance; online API |
+
 
 ### Japanese Videos
 
-| Configuration Level | Channel | Model | Notes |
+| Configuration Level | Channel | Model | Description |
 |---------|------|------|------|
-| Free (Recommended) | openai-whisper (Built-in) | large-v3 | Good general results |
-| Free (Recommended) | Nemotron-3.5-asr-0.6b (Built-in) | NVIDIA open-source multilingual model | Good results |
-| Free (Alternative) | Huggingface_ASR | japanese-wav2vec2-large/Nemotron-3.5-asr-streaming-0.6b | Japanese-specific |
-| Paid (Recommended) | OpenAI Speech Recognition API | — | Excellent results |
+| Free (Recommended) | openai-whisper (built-in) | large-v3 | Good general performance; supports NVIDIA acceleration |
+| Free (Recommended) | Audio.cpp | haas_asr | Q8 quantized models; supports NVIDIA/Vulkan/Metal acceleration |
+| Free (Recommended) | Qwen-ASR (built-in) | sensevoice-small/Fun-ASR-nano | Primarily Chinese, also supports Japanese; supports NVIDIA/MPS acceleration |
+| Free (Recommended) | Nemotron-3.5-asr-0.6b (built-in) | NVIDIA open-source multilingual model | Primarily Latin languages, also supports Japanese, Korean, and Vietnamese; supports NVIDIA/MPS acceleration |
+| Free (Alternative) | kotoba-tech/kotoba-whisper-v2.0 | Japanese-specific; supports NVIDIA/MPS acceleration |
+| Paid (Recommended) | OpenAI Speech Recognition API | — | Excellent performance |
 
-### Minority Language Videos
 
-| Configuration Level | Channel | Notes |
+### Videos in Less Common Languages
+
+| Configuration Level | Channel | Description |
 |---------|------|------|
-| Free (Recommended) | openai-whisper (Built-in) large-v3 | General model, supports dozens of languages |
-| Free (Recommended) | Dophin (Built-in) | Specifically for Asian languages (select `Auto Detect` in the batch speech transcription interface) |
-| Free (Recommended) | Omnilingual ASR (Built-in) | 1,600+ languages (select `Auto Detect` in the batch speech transcription interface) |
-| Free (Recommended) | Huggingface_ASR (Built-in) | Various minority language models fine-tuned by the community on huggingface.co |
-| Paid (Recommended) | Gemini LLM Recognition / OpenAI API | Good results for minority languages |
+| Free (Recommended) | openai-whisper (built-in) large-v3 | General-purpose model supporting dozens of languages; supports NVIDIA acceleration |
+| Free (Recommended) | Dophin (built-in) | Specifically for Asian languages (select `Auto Detect` in the batch speech transcription interface); runs on CPU only |
+| Free (Recommended) | Omnilingual ASR (built-in) | Over 1,600 languages (select `Auto Detect` in the batch speech transcription interface); runs on CPU only |
+| Free (Recommended) | Huggingface_ASR (built-in) | Various less common language models fine-tuned by community members on huggingface.co; supports NVIDIA/MPS acceleration |
+| Paid (Recommended) | Gemini LLM recognition / OpenAI API | Good performance for less common languages |
 
 **Further improve recognition quality**:
 - Explicitly specify the `Spoken` language for more accurate recognition
@@ -91,10 +96,11 @@ This article recommends the best configuration options for each of the four proc
 
 | Configuration Level | Channel | Notes |
 |---------|------|------|
-| Free | Edge-TTS | Microsoft free interface, natural results, supports all languages |
-| Local | Qwen-TTS, F5-TTS, OmniVoice, Confucius| Built-in, supports cloning |
-| Paid | Doubao Voice 2.0 / DeepSeek / Qwen-TTS (bailian) / Xiaomi / Minimaxi / OpenAI-TTS | High-quality commercial APIs |
-| Clone | OmniVoice / Confucius / Qwen-TTS / GPT-SOVITS / CosyVoice / F5-TTS / Index-TTS / ChatterBox / ZipVoice / FireRed3-TTS | Use the original video's voice |
+| Free | Edge-TTS | Microsoft's free API, natural-sounding, supports all languages |
+| [Local Audio.cpp](/audiocpp) | 10+ TTS models available; auto-downloads the audiocpp binary on first use | Supports NVIDIA/Metal/Vulkan acceleration |
+| Local | Qwen-TTS, F5-TTS, OmniVoice, Confucius | Built-in, supports voice cloning, supports NVIDIA/MPS acceleration |
+| Paid | Doubao TTS 2.0 / DeepSeek TTS API / Qwen-TTS (Bailian) / Xiaomi / MiniMaxi / OpenAI-TTS | High-quality commercial APIs |
+| Cloning | Audio.cpp / OmniVoice / Confucius / Qwen-TTS / GPT-SoVITS / CosyVoice / F5-TTS / Index-TTS / ChatterBox / ZipVoice / FireRed3-TTS | Uses the original video's voice timbre |
 
 > [Click to view detailed information and usage instructions for dubbing channels](/peiyinqudao)
 

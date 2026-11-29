@@ -5,9 +5,9 @@ description: Complete user guide for pyVideoTrans Video Translator & Dubber
 
 # Comprehensive Guide - pyVideoTrans
 
-> This documentation applies to version `v4.19`
+> This documentation applies to version `v4.20`
 
-![](https://pvtr2.pyvideotrans.com/1794901244186_image.png)
+![](https://pvtr2.pyvideotrans.com/1795933539202_image.png)
 
 **Core Features: Video Translation / Speech-To-Text / Text-to-Speech / Translation Srt**
 
@@ -107,7 +107,7 @@ Windows hides file extensions by default, making it hard to tell apart video, au
 
 ## 3. Interface Overview
 
-![](https://pvtr2.pyvideotrans.com/1794901244186_image.png)
+![](https://pvtr2.pyvideotrans.com/1795933539202_image.png)
 
 From top to bottom, the main window is structured into these rows:
 
@@ -173,18 +173,19 @@ From top to bottom, the main window is structured into these rows:
 
 - **`Speech Recognition`**:
 
-| Service | Recommended Use | Notes |
-|---------|-----------------|-------|
-| `faster-whisper (Local)` | **Default**; tiny is fastest with lowest accuracy, large-v3 is most accurate but slowest | Fast |
-| `openai-whisper (Local)` | tiny is fastest with lowest accuracy, large-v3 is most accurate but slowest | Slightly higher accuracy, slightly slower |
-| `Qwen-ASR (Local)` | Chinese and ~15 other major languages | Excellent Chinese accuracy, slower |
-| `Alibaba FunASR (Local)` | Great for Chinese; offers paraformer/sensevoice/Fun-ASR-Nano models | Strong Chinese performance |
-| `Nemotron-3.5-asr-0.6b (Local)` | European languages plus Japanese, Korean, Vietnamese, etc. (40 languages) | Open-source model from NVIDIA |
-| `Moss-Diarize (Local)` | Chinese and ~15 other major languages | Supports speaker diarization for media under 90 minutes without a separate model |
-| `Whisper.cpp (Win Built-in)` | Built into Windows packages; needs manual setup on macOS/Linux | Lightweight C++ Whisper port |
-| `FireRed Chinese (Local)` | Chinese speech and regional dialects | Open-sourced by Xiaohongshu, runs on CPU |
-| `Dolphin Asian (Local)` | East Asian, Southeast Asian, and Middle Eastern languages | Dedicated to Asian languages, runs on CPU |
-| `Omnilingual (Local)` | Broad language coverage | Facebook open-source; wide coverage but moderate quality, runs on CPU |
+| Channel | Recommended Scenario | Hardware Acceleration |
+|------|---------|------|
+| [faster-whisper (built-in)](/faster) | Fast and high quality; supports all built-in languages. | Supports NVIDIA GPU acceleration (on Windows since v4.20, if hardware acceleration is selected but the machine does not support CUDA while supporting Vulkan, it will automatically route to the `Whisper.cpp` channel to make the most of hardware acceleration) |
+| [openai-whisper (built-in)](/openaiwhisper) | Compared with faster-whisper, it has higher accuracy but is slightly slower; supports all built-in languages | Supports NVIDIA GPU acceleration |
+| [Aduio.cpp](/audiocpp) | Speech recognition based on Audio.cpp, with selectable models (fun_asr_nano/qwen3_asr/sense_asr/moss_transcribe_diarize/parakeet_tdt/nemotron_asr/haas_asr/vibevoice_asr); automatically downloads the precompiled audio.cpp binary | Supports NVIDIA/Vulkan/MPS acceleration |
+| [Qwen-ASR (built-in)](/qwenasrlocal) | Good Chinese performance; supports more than 10 major languages; relatively slow | Supports NVIDIA/MPS acceleration |
+| [FunASR (built-in)](/funasr) | Mainly Chinese and English; good Chinese performance; selectable models (Fun-asr-nano/SenseVoicesmall) | Supports NVIDIA acceleration |
+| Nemotron-3.5-asr-0.6 (built-in) | [Latin languages and 40 languages including Japanese, Korean, and Vietnamese](https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b#supported-languages) | Supports NVIDIA/MPS acceleration |
+| Firered Chinese (built-in) | Supports only Chinese and 20 Chinese dialects | Runs purely on CPU |
+| Dolphin (built-in) | Model dedicated to Asian languages; supports more than 40 East Asian, Southeast Asian, and South Asian languages | Runs purely on CPU |
+| Omnilingual ASR (built-in) | Supports more than 1,600 languages, including various niche and rare languages | Runs purely on CPU |
+| `Whisper.cpp (built-in)` | Automatically downloads precompiled binaries on Windows/Linux; on macOS, whisper.cpp must be installed separately | Supports NVIDIA/Vulkan/Metal acceleration |
+
 
 - **`Model`**: Different recognition channels display different models. For faster-whisper/openai-whisper channels, the available models are:
 
@@ -306,21 +307,22 @@ When **`SecondarySTT`** is checked, the software re-transcribes the freshly gene
 
 - **`TTS Service`**:
 
-| Service | Description |
-|---------|-------------|
-| `Edge-TTS(Free)` | **Recommended Default**; Microsoft free API, natural voices, supports all built-in languages |
-| `Qwen3-TTS (Local)` | Alibaba local model; great quality but slow, supports voice cloning, 10+ languages |
-| [Audio.cpp(Local)](/audiocpp) | audio.cpp backend; supports switching between 10+ different TTS models |
-| `F5-TTS (Local)` | Supports Chinese, English, French, German, Italian, Japanese, Korean, Vietnamese, etc., with voice cloning |
-| [fish.audio](/fishaudioapi) | Online dubbing service; a good alternative to Elevenlabs.io, requires a fish.audio membership |
-| deepseek |v4.19+ Online dubbing service |
-| `OmniVoice (Local)` | Supports all built-in languages, supports voice cloning |
-| `Confucius (Local)` | Supports 14 languages including Chinese and English, supports voice cloning |
-| `ChatterBox (Local)` | Multilingual support (Chinese, English, etc.); strong European language performance, supports voice cloning |
-| `ZipVoice ZH/EN (Local)` | Chinese/English, supports voice cloning |
-| `Moss-TTS-Nano (Local)` | Multilingual (Chinese, English, etc.), supports voice cloning |
-| `Higgs-audio-v3 (Local)` | Multilingual (Chinese, English, etc.), supports voice cloning; CUDA acceleration requires 10GB+ VRAM, CPU requires 20GB+ RAM |
-| `gTTS (Free)` | Google TTS service; supports all built-in languages, requires proxy in restricted regions, average quality |
+| Channel | Description |
+|------|------|
+| `Edge-TTS (Free)` | **Default recommendation**, Microsoft's free interface, natural-sounding voices, supports all built-in languages |
+| [Audio.cpp (Local)](/audiocpp) | audio.cpp backend, supports nvidia/vulkan/mps acceleration, supports cloning, switchable between different Q8 quantized models (omnivoice, qwen3_tts, ming3_tts, confucius4_tts, cosyvoice3, moss_tts_nano, voxcpm2, fish_audio, index_tts2, higgs_audio_tts, dots_tts, firered_audio, breeze_tts, irodori_tts, chatterbox, audio8_tts, moss_tts_local) |
+| `Qwen3-TTS (Built-in)` | Alibaba's local model, supports nvidia/mps acceleration, relatively slow, supports cloning, primarily Chinese/English/Japanese, a dozen-plus languages |
+| `DeepSeek` | DeepSeek's paid text-to-speech API, recommended for users in China |
+| `F5-TTS (Built-in)` | Chinese, English, French, German, Italian, Japanese, Korean, Vietnamese, etc., supports cloning, supports nvidia/mps acceleration |
+| [fish.audio](/fishaudioapi) | Online voiceover service, a good alternative to Elevenlabs.io, solid results, requires a membership on the fish.audio website |
+| deepseek | Online voiceover service, available from v4.19 onward, supports 20+ languages |
+| `OmniVoice (Built-in)` | Supports all built-in languages, supports cloning, supports nvidia/mps acceleration |
+| `Confucius (Built-in)` | Supports 14 languages including Chinese and English, supports cloning, supports nvidia/mps acceleration |
+| `ChatterBox (Built-in)` | Primarily Latin languages, supports cloning, supports nvidia/mps acceleration |
+| `ZipVoice Chinese-English (Built-in)` | Chinese and English, supports cloning, runs purely on CPU |
+| `Moss-TTS-Nano (Built-in)` | 20+ major languages including Chinese and English, supports cloning, supports nvidia/mps acceleration |
+| `Higgs-audio-v3 (Built-in)` | Multiple languages including Chinese and English, supports cloning, CUDA acceleration requires 10G VRAM, CPU operation requires 20G RAM, supports nvidia/mps acceleration |
+| `gTTS (Free)` | Supports all built-in languages, Google's service, requires circumventing internet restrictions in China with a stable VPN node, so-so quality |
 
 - **`Voices`**: After selecting an engine, choose a voice actor from the `Voices` dropdown (if no voices appear, select a `Target` language first). Non-`clone` voices can be previewed by clicking the `Listen` button.
 - **`clone` role**: Selecting `clone` as the voice role means the original video's voice timbre will be cloned for dubbing. Make sure `Min Speech Duration (ms)` is set to at least 3000.
@@ -366,7 +368,6 @@ Open `Menu -> Tools/Options -> Advanced Options -> Subtitle Dubbing`:
 
 ### Step 6: Start Execution
 
-![](https://pvtr2.pyvideotrans.com/1794902695354_image.png)
 
 - **`Import Speech Language SRT`**: If you already have the original SRT subtitles and don't want to re-run STT, click this button to import them. Only valid in Single-Video Mode.
 - **`Import target language SRT`**: If you already have translated target-language SRT subtitles and don't want to re-translate, click this button to import them. Only valid in Single-Video Mode.
@@ -636,6 +637,9 @@ This software cannot extract or erase pre-existing hardcoded subtitles.
 7. Create `preset.txt` in the root directory to set the preset value for video slow-motion segments. Choose from 'ultrafast', 'veryfast', 'medium', 'slow'. Default is veryfast. Moving right makes processing slower but produces slightly smaller files.
 8. Create `huggingface.txt` in the root directory to force model downloads from huggingface.co instead of domestic mirrors (though some models only available on modelscope.cn will still download from the source).
 
+
+### Q: Are third-party AI aggregation channels recommended by you?
+A: No. Third-party AI aggregation channels are added by third parties themselves by integrating their own code. The developer reviews the code and, if no obvious errors are found, adds the channel. If you wish to use one, please visit the corresponding aggregation platform on your own to learn about pricing and policies, recharge and obtain an API key, and then enter it into the software. If you have any concerns about costs, security, privacy, etc. during use, please consult the aggregation platform directly. These channels are all added free of charge; the developer does not charge any fees for them and assumes no responsibility or obligation whatsoever.
 ---
 
 ## Related Documentation

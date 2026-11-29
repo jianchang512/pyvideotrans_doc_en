@@ -18,29 +18,28 @@ If this project helps you, please consider a small donation to support ongoing d
 :::
 
 
-### v4.19 Full Package (2.7G)
+### v4.20 Full Package (2.7G)
 
-- HuggingFace: https://huggingface.co/mortimerme/repocollect/resolve/main/win-pyvideotrans-v4.19.7z?download=true
+- HuggingFace: https://huggingface.co/mortimerme/repocollect/resolve/main/win-pyvideotrans-v4.20.7z?download=true
 
-### v4.19 Patch (400MB)
+### v4.20 Patch (400MB)
 
 > The patch cannot be used standalone — only for overlaying the existing full package. If the app crashes after patching, download the full package. If extracting the patch causes errors, download the full package.
 
-- HuggingFace: https://huggingface.co/mortimerme/repocollect/resolve/main/win-PatchUpdate-v4.19.7z?download=true
+- HuggingFace: https://huggingface.co/mortimerme/repocollect/resolve/main/win-PatchUpdate-v4.20.7z?download=true
 
 
 
 
-::: details Previous versions (v4.18 / v4.03)
+::: details Previous versions (v4.19 / v4.03)
 
 > If the new version has bugs, try the previous version.
 
+**v4.20 Full Package (2.7G)**
+- HuggingFace: https://huggingface.co/mortimerme/repocollect/resolve/main/win-pyvideotrans-v4.20.7z?download=true
+
 **v4.18 Full Package (2.7G)**
 - HuggingFace: https://huggingface.co/mortimerme/repocollect/resolve/main/win-pyvideotrans-v4.18.7z?download=true
-
-**v4.14 Full Package (2.7G)**
-- HuggingFace: https://huggingface.co/mortimerme/repocollect/resolve/main/win-pyvideotrans-v4.14.7z?download=true
-
 
 **v4.03 Full Package (2.7G)**
 
@@ -61,46 +60,44 @@ If this project helps you, please consider a small donation to support ongoing d
 ---
 
 
-## v4.19 ChangeLog
+## v4.20 ChangeLog
 
-- Supports using DeepSeek for speech recognition and text dubbing. 
-- faster-whisper/Audio.cpp supports enabling AMD/Intel graphics card acceleration through Vulkan. 
-- The translation channel `OpenAI ChatGPT` supports the responses API. If the API address ends with `/responses`, it will automatically use `responses` to send data
-* fix(dubbing): save a one-subtitle .srt dubbed with Edge-TTS, and keep its start time, auto speed-up and volume by @tanishqbaweja in https://github.com/jianchang512/pyvideotrans/pull/1274
-* fix(tts): dub subtitle lines that contain & or < with Azure TTS by @tanishqbaweja in https://github.com/jianchang512/pyvideotrans/pull/1276
-* fix(translator): keep apostrophes, quotes and & in Google translations by @tanishqbaweja in https://github.com/jianchang512/pyvideotrans/pull/1275
-* fix(tts): give Doubao 2.0 and Ali Bailian the ids 18 and 19 on dev, so the TTS list runs the chosen channel by @tanishqbaweja in https://github.com/jianchang512/pyvideotrans/pull/1278
-* fix(translator): send the Reasoning Effort chosen for the VolcEngine LLM channel by @tanishqbaweja in https://github.com/jianchang512/pyvideotrans/pull/1277
-* fix(tts): give Doubao 2.0 and Ali Bailian the ids 18 and 19 on main by @tanishqbaweja in https://github.com/jianchang512/pyvideotrans/pull/1280
-* fix(srt): keep the Chinese lines of GBK subtitles in the Batch Subtitle Format Converter by @tanishqbaweja in https://github.com/jianchang512/pyvideotrans/pull/1279
-* feat: add WorldRouter subtitle translation provider by @xueyuanhuang in https://github.com/jianchang512/pyvideotrans/pull/1281
-* feat(translator): add Standard Compute translation channel by @henrikdukefoss in https://github.com/jianchang512/pyvideotrans/pull/1282
-* fix(srt): read .srt and .txt subtitles saved as UTF-16 or UTF-32 with a BOM by @tanishqbaweja in https://github.com/jianchang512/pyvideotrans/pull/1283
-* fix(vas): burn subtitles into a video without an audio track in Merge V/A/Srt by @tanishqbaweja in https://github.com/jianchang512/pyvideotrans/pull/1284
-* fix(vas): don't pad the chosen .wav file itself in Merge V/A/Srt by @tanishqbaweja in https://github.com/jianchang512/pyvideotrans/pull/1285
-* fix(srt): draw the bottom language of bilingual hard subtitles in the font chosen for it by @tanishqbaweja in https://github.com/jianchang512/pyvideotrans/pull/1286
-* fix(ui): keep each line's voice after a line is deleted in Edit Subtitles & Assign Voice Roles by @tanishqbaweja in https://github.com/jianchang512/pyvideotrans/pull/1287
-* fix(recogn): keep a decimal in one cue on the second pass by @GPT-AGI in https://github.com/jianchang512/pyvideotrans/pull/1288
-* fix(ui): keep the countdown of the dubbing proofreading panel running when there are more than 200 dubbed lines by @tanishqbaweja in https://github.com/jianchang512/pyvideotrans/pull/1292
-* feat(translator): add UberLLM translation channel by @PSA-Team-source in https://github.com/jianchang512/pyvideotrans/pull/1291
-* fix(ui): cut one clip per line of an .ass file in Trim Video by Subtitles by @tanishqbaweja in https://github.com/jianchang512/pyvideotrans/pull/1293
-* fix(ui): create the output folder shown in a tool window when it doesn't exist by @tanishqbaweja in https://github.com/jianchang512/pyvideotrans/pull/1294
-* fix(ui): save next to each file with Save to SourceDir and Save to Original by @tanishqbaweja in https://github.com/jianchang512/pyvideotrans/pull/1295
-* fix(ui): keep hand edits when using Replace in the subtitle proofreading panels by @tanishqbaweja in https://github.com/jianchang512/pyvideotrans/pull/1296
-* fix(ui): read .vtt times without hours in Trim Video by Subtitles by @tanishqbaweja in https://github.com/jianchang512/pyvideotrans/pull/1297
-* fix(vas): show Execution Complete in Merge V/A/Srt only once the video is saved by @tanishqbaweja in https://github.com/jianchang512/pyvideotrans/pull/1298
-* fix(ui): don't change the working folder in Merge Video & Audio and Batch Add Watermarks by @tanishqbaweja in https://github.com/jianchang512/pyvideotrans/pull/1299
-* fix(ui): put the watermark at the chosen position in Batch Add Watermarks by @tanishqbaweja in https://github.com/jianchang512/pyvideotrans/pull/1300
-* fix(ui): show the progress of Batch Add Watermarks from 0 to 100% by @tanishqbaweja in https://github.com/jianchang512/pyvideotrans/pull/1301
-* fix(ui): open the recordings folder in Real-time Speech-to-Text when output/ is missing by @tanishqbaweja in https://github.com/jianchang512/pyvideotrans/pull/1302
-* fix(ui): show the settings of Translation V/A again after using STT-Translation by @tanishqbaweja in https://github.com/jianchang512/pyvideotrans/pull/1303
-* fix(tts): use the saved Audio.cpp model when no model is passed by @tanishqbaweja in https://github.com/jianchang512/pyvideotrans/pull/1304
-* add language zh_TW by @lwhuang in https://github.com/jianchang512/pyvideotrans/pull/1306
-* feat: add end-to-end Vulkan GPU acceleration for ASR, HY-MT2 & TTS by @fangfufu in https://github.com/jianchang512/pyvideotrans/pull/1305
-* feat(gpu): fall back to CUDA for non-Vulkan models by @fangfufu in https://github.com/jianchang512/pyvideotrans/pull/1309
-* perf(audio): pass CPU core count to audiocpp_cli --threads by @fangfufu in https://github.com/jianchang512/pyvideotrans/pull/1308
-* feat(translator): add Requesty translation channel by @Thibaultjaigu in https://github.com/jianchang512/pyvideotrans/pull/1311
-* feat(translator): add TrustedRouter translation channel by @jperla in https://github.com/jianchang512/pyvideotrans/pull/1312
-
+* fix(tts): load the Spanish F5-TTS model with the settings of F5-TTS v0 by @tanishqbaweja in https://github.com/jianchang512/pyvideotrans/pull/1315
+* fix(translator): use the Responses API with an api.openai.com URL ending in /responses by @tanishqbaweja in https://github.com/jianchang512/pyvideotrans/pull/1316
+* feat(translator): add OpenLLM translation channel by @apewithllm in https://github.com/jianchang512/pyvideotrans/pull/1319
+* fix(dubbing): don't reuse cached Audio.cpp dubbing from another model by @tanishqbaweja in https://github.com/jianchang512/pyvideotrans/pull/1321
+* fix(tts): speak English ordinals as ordinal words when normalizing text by @nurlanmnn in https://github.com/jianchang512/pyvideotrans/pull/1323
+* feat(translator): add AIGROW translation channel by @guglielmo-io in https://github.com/jianchang512/pyvideotrans/pull/1320
+* Allow a local Qwen3-ASR checkpoint in the subtitle CLI by @Nathan-Roll1 in https://github.com/jianchang512/pyvideotrans/pull/1324
+* chore(translator): rename UberLLM channel to MartLLM by @al-global-tech in https://github.com/jianchang512/pyvideotrans/pull/1325
+* fix(dubbing): don't reuse cached dubbing from another model of the channel by @tanishqbaweja in https://github.com/jianchang512/pyvideotrans/pull/1326
+* test(tts): expect the full model path that the Audio.cpp channel now passes by @tanishqbaweja in https://github.com/jianchang512/pyvideotrans/pull/1327
+* fix(tts): list the voices entered in the TTS API window instead of raising TypeError by @tanishqbaweja in https://github.com/jianchang512/pyvideotrans/pull/1328
+* fix(dubbing): don't reuse cached dubbing made with other style settings of the channel by @tanishqbaweja in https://github.com/jianchang512/pyvideotrans/pull/1331
+* feat(translator): add onomeo translation channel by @Owaid0723666 in https://github.com/jianchang512/pyvideotrans/pull/1329
+* feat(translator): add TeamoRouter subtitle translation channel by @2867297362mjb-sketch in https://github.com/jianchang512/pyvideotrans/pull/1330
+* fix(tts): don't fail ChatterBox dubbing when every line comes from the cache by @tanishqbaweja in https://github.com/jianchang512/pyvideotrans/pull/1333
+* fix(tts): read decimal digits one by one and $1.5 as fifty cents by @nurlanmnn in https://github.com/jianchang512/pyvideotrans/pull/1337
+* fix(settings): keep fractional translation and dubbing delays by @nurlanmnn in https://github.com/jianchang512/pyvideotrans/pull/1336
+* fix(recogn): restore the punctuation in video translation without Denoise by @tanishqbaweja in https://github.com/jianchang512/pyvideotrans/pull/1338
+* fix(tts): convert only the matched number before a Chinese quantifier by @nurlanmnn in https://github.com/jianchang512/pyvideotrans/pull/1340
+* fix(srt): strip opening tags that have attributes by @nurlanmnn in https://github.com/jianchang512/pyvideotrans/pull/1342
+* fix(tts): read £ amounts as pounds when normalizing English text by @leninworld in https://github.com/jianchang512/pyvideotrans/pull/1347
+* fix(quit): keep .pid status files when cleaning the temp folder by @nurlanmnn in https://github.com/jianchang512/pyvideotrans/pull/1349
+* feat(tts): add IndexTTS2 emotion vector control to the Index-TTS channel by @leninworld in https://github.com/jianchang512/pyvideotrans/pull/1350
+* feat(translator): add Straitly subtitle translation channel by @HashimSyedUBC in https://github.com/jianchang512/pyvideotrans/pull/1343
+* feat(translator): add LLMTR subtitle translation channel by @knowhycodata in https://github.com/jianchang512/pyvideotrans/pull/1345
+* feat(translator): add AtmoRouter translation channel by @BeckleyTenriajeng in https://github.com/jianchang512/pyvideotrans/pull/1344
+* fix(quit): kill every listed process on Windows by @nurlanmnn in https://github.com/jianchang512/pyvideotrans/pull/1357
+* fix(tts): read euro amounts and percent signs when normalizing English text by @leninworld in https://github.com/jianchang512/pyvideotrans/pull/1352
+* feat(tts): set the IndexTTS2 emotion per role for the Index-TTS channel by @leninworld in https://github.com/jianchang512/pyvideotrans/pull/1353
+* fix(tts): don't reuse cached Index-TTS dubbing from another Index-TTS version by @leninworld in https://github.com/jianchang512/pyvideotrans/pull/1359
+* fix(srt): copy subtitles already in the target format in the Batch Subtitle Format Converter by @leninworld in https://github.com/jianchang512/pyvideotrans/pull/1361
+* fix(srt): show progress for TXT output in the Batch Subtitle Format Converter by @leninworld in https://github.com/jianchang512/pyvideotrans/pull/1363
+* fix(proxy): keep the proxy URL's case by @nurlanmnn in https://github.com/jianchang512/pyvideotrans/pull/1365
+* fix(srt): skip ASS drawing commands when converting .ass to SRT by @leninworld in https://github.com/jianchang512/pyvideotrans/pull/1367
+* fix(stt): retry Gemini upload errors instead of returning (None, None) by @leninworld in https://github.com/jianchang512/pyvideotrans/pull/1369
+* fix(stt): strip MOSS timestamp and speaker tags from chunked results by @nurlanmnn in https://github.com/jianchang512/pyvideotrans/pull/1371
+* fix(stt): delete the audio uploaded for Gemini speech recognition by @leninworld in https://github.com/jianchang512/pyvideotrans/pull/1372
 
 

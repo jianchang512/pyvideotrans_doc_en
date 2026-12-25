@@ -122,6 +122,7 @@ nverguo.wav#The text content corresponding to the audio
 | [Minimaxi](/minimaxi) | MiniMax TTS (requires paid balance) | ⭐⭐ |
 | deepseek | v4.19+,普通话（zh）、粤语（yue）、英语（en）、日语（ja）、韩语（ko）、马来语（ms）、阿拉伯语（ar）、印尼语（id）、泰语（th）、越南语（vi） | ⭐⭐ |
 | [Xiaomi TTS](/mitts) | Xiaomi AI Open Platform | ⭐⭐ |
+| [Aniwaffle](/aniwaffle) | Anime-style character voices for English and Japanese, with emotion tags and native stereo | — |
 | [X.AI TTS](/xaitts) | x.ai platform | ⭐⭐ |
 
 

@@ -203,6 +203,7 @@ export default defineConfig({
 			{ text: 'Elevenlabs.io', link: '/elevenlabstts' },
 			{ text: 'Zhipu AI GLM-TTS', link: '/zhipu-ai' },
 			{ text: 'Integrate Minimax Dubbing', link: '/minimaxi' },
+			{ text: 'Aniwaffle', link: '/aniwaffle' },
 			{ text: 'Custom TTS-API', link: '/ttsapi' },
 			{ text: 'ByteDance TTS Model 2.0', link: '/doubao2tts' },
 			{ text: 'Original Voice Cloning/Multi-Role Dubbing', link: '/multi-role-dubbing' },
